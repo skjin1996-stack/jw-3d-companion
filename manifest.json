@@ -1,0 +1,11 @@
+{
+  "name": "JW 3D Companion",
+  "short_name": "JW Companion",
+  "description": "Lightweight 3D VRM companion touch prototype",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17131b",
+  "theme_color": "#17131b",
+  "icons": []
+}
