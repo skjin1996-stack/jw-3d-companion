@@ -61,26 +61,32 @@ small{color:#c5afc0}
 
 
 
+
 .eye{
  position:absolute;
- top:5.6%;
- width:4.5%;
+ top:8.35%;
+ width:3.2%;
  height:1.1%;
  background:#e8b5aa;
  border-radius:50%;
  opacity:0;
  transform:scaleY(0);
  transform-origin:center;
- transition:transform .09s ease,opacity .09s ease;
+ transition:transform .08s ease,opacity .08s ease;
  pointer-events:none;
 }
 
 .eye.left{
- left:43%;
+ left:46.25%;
 }
 
 .eye.right{
- left:52%;
+ left:51.11%;
+}
+
+#portrait.blink .eye{
+ opacity:1;
+ transform:scaleY(1);
 }
 
 #portrait.blink .eye{
