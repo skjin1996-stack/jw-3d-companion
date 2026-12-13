@@ -67,7 +67,37 @@ small{color:#c5afc0}
   display: block;
 }
 
-/* 眨眼时的动画状态 */
+/* 眨眼时的动画状态 *//* 左眼眼皮 */
+.eyelid.left {
+  position: absolute;
+  left: 46.39%;
+  top: 8.20%;
+  width: 2.54%;
+  height: 0.85%;
+  background: #d9a18f;
+  border-radius: 50%;
+  opacity: 0;
+  z-index: 5;
+}
+
+/* 右眼眼皮 */
+.eyelid.right {
+  position: absolute;
+  left: 51.76%;
+  top: 8.85%;
+  width: 3.22%;
+  height: 0.72%;
+  background: #d9a18f;
+  border-radius: 50%;
+  opacity: 0;
+  z-index: 5;
+}
+
+/* 闭眼动画 */
+#portrait.blink .eyelid {
+  opacity: 1;
+  transform: scaleY(2);
+}
 #portrait.blink {
   transform: scale(1);
 }
