@@ -72,18 +72,19 @@ small{color:#c5afc0}
  opacity:0;
  transform:scaleY(0);
  transform-origin:center;
- transition:transform .08s ease,opacity .08s ease;
+transition: transform .12s ease-in-out, opacity .12s ease-in-out;
  pointer-events:none;
 }
 
 .eye.left{
- left:46.25%;
+  left:46.25%;
+  top:8.3%;
 }
 
 .eye.right{
- left:51.11%;
+  left:51.11%;
+  top:8.6%;
 }
-
 #portrait.blink .eye{
  opacity:1;
  transform:scaleY(1);
@@ -204,15 +205,13 @@ const portrait = document.getElementById("portrait");
 function blink(){
   portrait.classList.add("blink");
 
-  setTimeout(()=>{
+  setTimeout(() => {
     portrait.classList.remove("blink");
-  },150);
+  }, 130);
 
   const nextTime = 3000 + Math.random() * 3000;
-
-  setTimeout(blink,nextTime);
+  setTimeout(blink, nextTime);
 }
-
 // 页面载入后开始眨眼
 setTimeout(blink,2500);
 
