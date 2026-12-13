@@ -42,13 +42,50 @@ small{color:#c5afc0}
  display:flex;
  justify-content:center;
  align-items:center;
+
+#portrait{
+ position:relative;
+ height:100%;
+ aspect-ratio:2/3;
+ max-width:100%;
+ flex:0 1 auto;
 }
+
 #jw{
+ display:block;
  height:100%;
  width:100%;
  object-fit:contain;
  object-position:center bottom;
 }
+
+.eye{
+ position:absolute;
+ top:7.2%;
+ width:5%;
+ height:1.3%;
+ background:#eec5b9;
+ border-radius:50%;
+ opacity:0;
+ transform:scaleY(0);
+ transform-origin:center;
+ transition:transform .09s ease,opacity .09s ease;
+ pointer-events:none;
+}
+
+.eye.left{
+ left:42%;
+}
+
+.eye.right{
+ left:52%;
+}
+
+#portrait.blink .eye{
+ opacity:.95;
+ transform:scaleY(1);
+}
+
 #bubble{
  position:absolute;
  bottom:18px;
@@ -104,7 +141,11 @@ button:active{transform:scale(.97)}
 </header>
 
 <section id="stage">
-<img id="jw" src="./黑色吊带与蓝色牛仔裤人像.png" alt="JW">
+<div id="portrait">
+  <img id="jw" src="./黑色吊带与蓝色牛仔裤人像.png" alt="JW">
+  <div class="eye left"></div>
+  <div class="eye right"></div>
+</div>
  <div id="bubble">你来啦～</div>
 </section>
 
@@ -135,12 +176,25 @@ function fullscreen(){
  }
 }
 
-document.getElementById("jw").addEventListener("click",greet);
 
-document.getElementById("jw").addEventListener("error",()=>{
- document.getElementById("status").textContent=
- "图片加载失败，请检查 jw.png 是否上传到仓库根目录。";
-});
+// JW 自动眨眼
+const portrait = document.getElementById("portrait");
+
+function blink(){
+  portrait.classList.add("blink");
+
+  setTimeout(()=>{
+    portrait.classList.remove("blink");
+  },150);
+
+  const nextTime = 3000 + Math.random() * 3000;
+
+  setTimeout(blink,nextTime);
+}
+
+// 页面载入后开始眨眼
+setTimeout(blink,2500);
+
 </script>
 
 </body>
